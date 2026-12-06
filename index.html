@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of hidden cycles in infinite Eulerian paths</title>
+<meta name="description" content="Can a computer find an Eulerian path in an infinite graph? Euler trails, finite cycle rank and Weihrauch degrees. 无限图的欧拉道路能计算出来吗？程序能找到一条恰好走遍每条边一次的路线吗？已知独立环个数与只知道环数有限有何区别？">
+<meta name="citation_title" content="The cost of hidden cycles in infinite Eulerian paths"><meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/06"><meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/eulerian-cycle-rank/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/eulerian-cycle-rank/">
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:1.12rem/1.55 Georgia,serif;color:#171717;background:white}h1,h2{line-height:1.2}h2{font-size:1.28em;margin-top:2rem}a{color:#183e64}</style>
+</head><body><main>
+<h1>The cost of hidden cycles in infinite Eulerian paths</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026 · Version 1.0</p>
+<p><a href="paper.pdf">Read the paper (PDF)</a> · <a href="paper.tex">TeX source</a></p>
+<h2>Can a computer find an Eulerian path in an infinite graph when the number of independent cycles is finite?</h2><p>For a locally finite graph presented by adjacency, with the existence of a suitable trail promised, an exact finite cycle rank makes a one-way trail with a given start, or a two-way trail, computable. An upper bound k costs k parallel instances of the limited principle of omniscience. A finite rank with no numerical bound costs closed choice on the natural numbers. Omitting the start of a one-way trail already costs closed choice on a ray.</p>
+<p>Manlio Valenti studied the unrestricted locally finite problem after work of Bean, Gasarch and Hirst. This paper formulates the finite-cycle-rank refinement and classifies the effects of a supplied rank, a rank bound and a missing start.</p><p><a href="https://arxiv.org/abs/2611.00818">Valenti, Well begun is half done</a> · <a href="https://doi.org/10.1002/malq.19980440405">Gasarch and Hirst, Reverse mathematics and recursive graph theory</a></p>
+<section lang="zh-CN"><h2>无限图的欧拉道路能计算出来吗？知道独立环的个数，和只知道有有限多个环，有什么区别？</h2><p>欧拉道路（欧拉迹）恰好经过每条边一次。在邻接关系给定的局部有限图上，若已知独立有限环的确切数目，给定起点的单向道路或双向道路都可计算。若只知环数至多为 k，恰需 k 个并行的二元判定，分别判断一个无限比特流是否曾出现 1。若只知环数有限，则达到自然数闭选择的难度。单向道路未给起点时，一条射线已经能达到这一难度。</p></section>
+<h2>Verification</h2><p>Python 3, standard library. The script checks 1,020 finite tours and 132 nested-change cores. <a href="verify.py">Script</a> · <a href="verification.txt">Recorded output</a>. Lean formalization and external peer review are pending.</p>
+<h2>Citation</h2><p>Zirun Nie. The cost of hidden cycles in infinite Eulerian paths. Preprint, version 1.0, 6 December 2026. https://ghoulrabbit.github.io/eulerian-cycle-rank/</p><p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/eulerian-cycle-rank">GitHub repository</a></p>
+</main></body></html>
