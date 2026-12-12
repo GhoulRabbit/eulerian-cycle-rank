@@ -1,0 +1,119 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+TrailAdd.lean  SHA-256 b28700c6b641deacec28e55a51942776e1be0a39790d047781397d02fd36d572
+  TrailRank.link_size [Classical.choice, Quot.sound, propext]
+  TrailRank.link_support [Classical.choice, Quot.sound, propext]
+  TrailRank.link_step [Classical.choice, Quot.sound, propext]
+  TrailRank.reroot_bills [Classical.choice, Quot.sound, propext]
+TrailBudget.lean  SHA-256 dcadf0f3ad54e2f17fcc8987475679e4f0129a9cf85ceeb6f7506444be43edcc
+  TrailRank.mono_ticket [Quot.sound, propext]
+  TrailRank.extra_ticket [Quot.sound, propext]
+  TrailRank.bills_mono [Classical.choice, Quot.sound, propext]
+  TrailRank.subbill [Classical.choice, Quot.sound, propext]
+  TrailRank.tag_sum [Classical.choice, Quot.sound, propext]
+  TrailRank.degree_sum [Classical.choice, Quot.sound, propext]
+  TrailRank.ticket_formula [Quot.sound, propext]
+  TrailRank.cost_at [Classical.choice, Quot.sound, propext]
+  TrailRank.bill_rank [Classical.choice, Quot.sound, propext]
+TrailCaps.lean  SHA-256 e69e35ee7fb35fda12f52226ac9ba2e5e46519b183a90992faaaaf40576791d4
+  TrailRank.shape245 [propext]
+  TrailRank.shape344 [propext]
+  TrailRank.long245 [propext]
+  TrailRank.long344 [propext]
+  TrailRank.allowed245 [propext]
+  TrailRank.allowed344 [propext]
+  TrailRank.obstruction245 [propext]
+  TrailRank.obstruction344 [propext]
+TrailChain.lean  SHA-256 8f20d266560095eeeb44fd31aac39ce7017061fc9d064776773f3ab4cae0f99a
+  TrailRank.visit_keeps [Classical.choice, Quot.sound, propext]
+TrailChanges.lean  SHA-256 ff9ca6e2939c43362ed574b129da755246f51c490815745b867115e007b5093c
+  TrailRank.charge_changes [Quot.sound, propext]
+  TrailRank.start_count [Classical.choice, Quot.sound, propext]
+  TrailRank.sign_count [Classical.choice, Quot.sound, propext]
+  TrailRank.genuine_root [Classical.choice, Quot.sound, propext]
+TrailDecode.lean  SHA-256 f14cb10f2a48eac66d25bd6dbb1c6280039d579f4f8d424a2604283f01607261
+  TrailRank.colour_unique []
+TrailExhaust.lean  SHA-256 26528682935b12e44c0bb7e7a3d0bf33e1352256fdde5b4e09849d99abc2fbd5
+  TrailRank.touch_filter [Classical.choice, Quot.sound, propext]
+  TrailRank.substar [Quot.sound, propext]
+  TrailRank.touch_bound [Classical.choice, Quot.sound, propext]
+  TrailRank.touch_full [Classical.choice, Quot.sound, propext]
+  TrailRank.sees_all [Classical.choice, Quot.sound, propext]
+TrailForest.lean  SHA-256 48c7149f17620f91c446541d3e40cc0b755729905253ef4d04036c6b1fb165d3
+  TrailRank.edge_keeps [Classical.choice, Quot.sound, propext]
+  TrailRank.path_keeps [Classical.choice, Quot.sound, propext]
+  TrailRank.criterion [Classical.choice, Quot.sound, propext]
+TrailLayers.lean  SHA-256 f37308f166aa8bd60341e80b490181e71ba2752ddf640fa40a8ca6cdff99ae74
+  TrailRank.layers_upper [propext]
+  TrailRank.time_strict []
+TrailLimit.lean  SHA-256 dd4c5f097ab7299045c116724a0f3a23f7c050eb7853c65c7235c647c4a076ff
+  TrailRank.stays_below [propext]
+  TrailRank.kept [Classical.choice, Quot.sound, propext]
+  TrailRank.agree_chain []
+TrailLink.lean  SHA-256 f639a8f4b97d49f261e8c340ae0cb2c29a0a7c87c97ea561995a6e224553be25
+  TrailRank.fresh_edge [Classical.choice, Quot.sound, propext]
+  TrailRank.unequal [Classical.choice, Quot.sound, propext]
+  TrailRank.fresh_link [Classical.choice, Quot.sound, propext]
+  TrailRank.old_ends [Classical.choice, Quot.sound, propext]
+  TrailRank.reroot [Classical.choice, Quot.sound, propext]
+  TrailRank.reroot_count [Classical.choice, Quot.sound, propext]
+TrailLock.lean  SHA-256 718d8482b6f260337cd2c0c16204b5a7bad78e2f7ab6d82df2cdc7b77d5426c8
+  TrailRank.fix_prefix [Quot.sound, propext]
+  TrailRank.advance_keeps [Classical.choice, Quot.sound, propext]
+  TrailRank.keeps_trans []
+  TrailRank.ordered []
+  TrailRank.separates []
+TrailMain.lean  SHA-256 86c8619242a6433dca01de97fab747b82fd81932e97ef3ee10c68337848ce0d5
+  TrailRank.hit_finite [Classical.choice, Quot.sound, propext]
+  TrailRank.full_side [Classical.choice, Quot.sound, propext]
+  TrailRank.certification [Classical.choice, Quot.sound, propext]
+TrailOrder.lean  SHA-256 77a0d88a9423ee951bcd5737995f9f4b76b6b938b955bb9c103a0eecdb9e12b2
+  TrailRank.revision_bound [Classical.choice, Quot.sound, propext]
+  TrailRank.palette_bound [Classical.choice, Quot.sound, propext]
+  TrailRank.hierarchy [Classical.choice, Quot.sound, propext]
+TrailProfiles.lean  SHA-256 1c32c06000620d2d2e72c905f3342d85198e992b6e14a5347f08115c996c331f
+  TrailRank.demand_mem [Quot.sound, propext]
+  TrailRank.demand_parity [Classical.choice, Quot.sound, propext]
+  TrailRank.demand_equality [Classical.choice, Quot.sound, propext]
+  TrailRank.profile_sum [Classical.choice, Quot.sound, propext]
+TrailRank.lean  SHA-256 74b7a483f2dd53c447cc99599bc7452960d6a72ce4ba47e718d0d65be337e792
+  TrailRank.bill_union [Classical.choice, Quot.sound, propext]
+  TrailRank.equality_of_bounds [Classical.choice, Quot.sound, propext]
+TrailRealize.lean  SHA-256 9cbfb9e1f7ba6e9a5a38e41d378c4e59223886878404fb21fb2c9a0a8d626046
+  TrailRank.fits_step [Classical.choice, Quot.sound, propext]
+  TrailRank.realize [Classical.choice, Quot.sound, propext]
+  TrailRank.observed_bound [Classical.choice, Quot.sound, propext]
+  TrailRank.observed_cost [Classical.choice, Quot.sound, propext]
+TrailRoots.lean  SHA-256 719ab3157dee75e5c89e71ad3b6b7f9f7089620aba585dc2fea754cb7793879c
+  TrailRank.odd_start [Classical.choice, Quot.sound, propext]
+  TrailRank.even_other [Classical.choice, Quot.sound, propext]
+  TrailRank.new_root [Classical.choice, Quot.sound, propext]
+  TrailRank.bill_strict [Classical.choice, Quot.sound, propext]
+  TrailRank.revision [Classical.choice, Quot.sound, propext]
+  TrailRank.degree_jump [Classical.choice, Quot.sound, propext]
+  TrailRank.first_degree [Classical.choice, Quot.sound, propext]
+  TrailRank.full_bound [Classical.choice, Quot.sound, propext]
+TrailSigns.lean  SHA-256 a895a6eca1f81b746a61ba9e80e2e724170b44261916e5b5f7699546caf90768
+  TrailRank.sum_sides [Quot.sound, propext]
+  TrailRank.side_le [Classical.choice, Quot.sound, propext]
+  TrailRank.flip [Classical.choice, Quot.sound, propext]
+  TrailRank.sign_revision [Classical.choice, Quot.sound, propext]
+TrailTracks.lean  SHA-256 15727c43ebad1d8085c6560c294e38a1eb7ded10e9ff88386e4b115dae7ffb8d
+  TrailRank.ordered_path [Classical.choice, Quot.sound, propext]
+  TrailRank.follow_value [propext]
+  TrailRank.depth_bound [propext]
+  TrailRank.width_bound [Classical.choice, Quot.sound, propext]
+TrailWalk.lean  SHA-256 258c8e8e7b640c50c77f054973b44965fce4563bc9adb552ab64e90d9900de5c
+  TrailRank.add_edge [Classical.choice, Quot.sound, propext]
+  TrailRank.grows [Classical.choice, Quot.sound, propext]
+  TrailRank.touch_zero [Classical.choice, Quot.sound, propext]
+  TrailRank.touch_pos [Classical.choice, Quot.sound, propext]
+  TrailRank.parity [Classical.choice, Quot.sound, propext]
+  TrailRank.ends_step [Classical.choice, Quot.sound, propext]
+  TrailRank.start_end [Classical.choice, Quot.sound, propext]
+
+21 local modules passed.
+Exit status 0.
