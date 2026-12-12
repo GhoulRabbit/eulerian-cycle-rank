@@ -1,25 +1,25 @@
 # The cost of hidden cycles in infinite Eulerian paths
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-13 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/eulerian-cycle-rank/tree/2699c079f7aa88b2310b7d097604c0564ba766c6)
 
-[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/eulerian-cycle-rank/) · [TeX source](paper.tex)
+[Paper page](https://ghoulrabbit.github.io/eulerian-cycle-rank/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
 
-## Can a computer find an Eulerian path in an infinite graph when the number of independent cycles is finite?
+## Given an infinite Eulerian graph, how hard is it to find a start, an orientation or the whole path?
 
-For a locally finite graph presented by adjacency, with the existence of a suitable trail promised, an exact finite cycle rank makes a one-way trail with a given start, or a two-way trail, computable. An upper bound k costs k parallel instances of the limited principle of omniscience. A finite rank with no numerical bound costs closed choice on the natural numbers. Omitting the start of a one-way trail already costs closed choice on a ray.
+For a one-way graph with a list of m ≥ 2 possible starts and cycle rank at most k, the start, orientation and path have the Weihrauch degrees of eventually constant streams with at most k changes on m, 2 and k+1 symbols respectively. With a supplied exact finite rank all three tasks are computable. Individual degree ceilings on the candidates give a finite comparison criterion. The triples (2,4,5) and (3,4,4) give incomparable start problems. The paper also classifies two-way paths, the absence of a candidate list, unspecified finite rank and infinite rank.
 
-Manlio Valenti studied the unrestricted locally finite problem after work of Bean, Gasarch and Hirst. This paper formulates the finite-cycle-rank refinement and classifies the effects of a supplied rank, a rank bound and a missing start. [Valenti, Well begun is half done](https://arxiv.org/abs/2611.00818) · [Gasarch and Hirst, Reverse mathematics and recursive graph theory](https://doi.org/10.1002/malq.19980440405).
+[Valenti, Lemmas 4.4 and 4.7 and the orientation problem](https://arxiv.org/abs/2611.00818) · [Carrasco-Vargas, computable Eulerian paths](https://arxiv.org/abs/2305.17998) · [Gasarch and Hirst, reverse mathematics and recursive graph theory](https://doi.org/10.1002/malq.19980440405)
 
-## 无限图的欧拉道路能计算出来吗？知道独立环的个数，和只知道有有限多个环，有什么区别？
+## 只给出无限图的邻接关系，找欧拉路的起点、给边定向、写出完整路径，各需要多少信息？
 
-欧拉道路（欧拉迹）恰好经过每条边一次。在邻接关系给定的局部有限图上，若已知独立有限环的确切数目，给定起点的单向道路或双向道路都可计算。若只知环数至多为 k，恰需 k 个并行的二元判定，分别判断一个无限比特流是否曾出现 1。若只知环数有限，则达到自然数闭选择的难度。单向道路未给起点时，一条射线已经能达到这一难度。
+对局部有限图，设单向欧拉路有 m 个候选起点，m 至少为 2，有限圈空间维数至多为 k。找起点、选取允许欧拉路的定向、输出整条路径的 Weihrauch 度，分别等于在 m、2 和 k+1 个符号中读取至多改变 k 次的序列的最终值。若给出精确的有限维数，三者均可计算。逐点限制候选点度数时，存在有限比较算法。度数上界 (2,4,5) 与 (3,4,4) 给出的起点问题互不可归约。
 
-## Verification
+## Formal verification
 
-Python 3, standard library. The script checks 1,020 finite tours and 132 nested-change cores. Run `python verify.py`. [Script](verify.py) · [Recorded output](verification.txt). Version 1.0 contains the mathematical proofs and finite checks. Lean formalization and external peer review are pending.
+Lean checks the trail counts, changes of each estimate for increasing signed certificates, the two-edge extension, the comparison criterion in the finite-prefix model, the bounded-change hierarchy and the two profile obstructions. The paper supplies the graph algorithms, the cycle-space interpretation, the reductions on infinite graphs and the connection to represented spaces.
 
-PDF SHA-256 `2522528e992d07f47cbc2a68b292e7402b604f5031ca91e9a202dfeecad8484a`.
+Lean 4.19.0 rebuilt all 21 modules in an empty object directory. The verification record reports the axiom dependencies of 90 declarations. [Main file](lean/TrailMain.lean) · [Scope and reproduction](lean/README.md)
 
 ## Citation
 
-Zirun Nie. The cost of hidden cycles in infinite Eulerian paths. Preprint, version 1.0, 6 December 2026. https://ghoulrabbit.github.io/eulerian-cycle-rank/
+Zirun Nie. The cost of hidden cycles in infinite Eulerian paths. Preprint, version 2, 2026-12-13. https://ghoulrabbit.github.io/eulerian-cycle-rank/ [Citation file](CITATION.cff) · [First version](https://github.com/GhoulRabbit/eulerian-cycle-rank/tree/2699c079f7aa88b2310b7d097604c0564ba766c6).
