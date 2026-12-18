@@ -1,10 +1,9 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\raggedbottom
-\setlength{\emergencystretch}{2em}\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\LPO}{\mathsf{LPO}}\newcommand{\CN}{\mathsf C_{\mathbb N}}
 \newcommand{\weq}{\equiv_{\mathrm W}}
@@ -15,11 +14,18 @@
 \newcommand{\Orient}{\mathsf{Orient}}
 \newtheorem{corollary}[theorem]{Corollary}
 \hypersetup{pdftitle={The cost of hidden cycles in infinite Eulerian paths},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The cost of hidden cycles in infinite Eulerian paths\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 Given adjacency in a locally finite infinite graph, how much information is lost when an Eulerian path is replaced by its orientation or its starting vertex? With $m$ candidate starts and at most $k$ independent finite cycles, the path, orientation and start problems have the respective Weihrauch degrees of discrete limits with at most $k$ changes on $k+1$, two and $m$ symbols, for $m\ge2$. We prove a local formula for the cost of changing the start and the orientation. Individual upper bounds on candidate degrees lead to a finite, decidable comparison criterion. The bounds $(2,4,5)$ and $(3,4,4)$ give incomparable start problems, although each permits three changes and three different answers. We also classify path finding for exact, unknown finite and infinite cycle rank, including two-way paths. The finite-rank path lower bounds already hold on planar cacti of maximum degree four.
