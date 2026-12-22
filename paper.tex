@@ -30,7 +30,7 @@
 \noindent\textbf{Abstract.}
 Given adjacency in a locally finite infinite graph, how much information is lost when an Eulerian path is replaced by its orientation or its starting vertex? With $m$ candidate starts and at most $k$ independent finite cycles, the path, orientation and start problems have the respective Weihrauch degrees of discrete limits with at most $k$ changes on $k+1$, two and $m$ symbols, for $m\ge2$. We prove a local formula for the cost of changing the start and the orientation. Individual upper bounds on candidate degrees lead to a finite, decidable comparison criterion. The bounds $(2,4,5)$ and $(3,4,4)$ give incomparable start problems, although each permits three changes and three different answers. We also classify path finding for exact, unknown finite and infinite cycle rank, including two-way paths. The finite-rank path lower bounds already hold on planar cacti of maximum degree four.
 
-\section{What survives when the order of traversal is forgotten}
+\section{Traversal order and cycle information}
 
 An algorithm has to leave a vertex on a ray. If a triangle is attached there, it must traverse the triangle first. With an adjacency oracle the algorithm can search for the two other vertices of a triangle. When no triangle is present, the search has no natural stopping point. Yet the direction of travel along the ray is already clear. This difference persists in graphs with no distinguished spine and with no promise of a unique tour.
 
@@ -70,7 +70,7 @@ For instance, with three proposed starting points and at most three cycles, the 
 
 Bean \cite{bean} and Gasarch and Hirst \cite{gh} studied computability and reverse mathematics for Eulerian paths. Carrasco-Vargas \cite{cv} analyzed graph presentations with degree information. Valenti \cite[Corollary 2.6 and Sections 3--5]{val} determined the unrestricted locally finite path degree and studied the orientation problem. We use his uniform construction of an orientation correct up to global reversal. His optional triangles, based on Gasarch and Hirst, underlie our independent detours. The additional issue here is how much of a proposed solution can still change after finite observations have used up part of the cycle rank. The answer comes from considering finite trails whose edge sets increase while their order of traversal may change completely.
 
-\section{Counting the cost of a revision}\label{sec:cost}
+\section{Bounds on revisions}\label{sec:cost}
 
 Set $c(0)=0$ and $c(d)=\lfloor(d-1)/2\rfloor$ for $d\ge1$. For a finite vertex set $A$ put $s_A(G)=\sum_{x\in A}c(\dd_G x)$. The value $c(d)$ counts the visits in excess of the first at a vertex of degree $d$ in an infinite Eulerian path. At the start of a one-way path we count the first departure as one visit.
 
@@ -111,10 +111,10 @@ Without a list, approximate the start by the least vertex of odd observed degree
 
 All the graphs constructed below have adjacency computable relative to the input. At each stage introduce fresh consecutive vertex numbers, including at least one new vertex. Every new edge has a new endpoint. To decide adjacency wait until both vertices have appeared. Their adjacency will never change thereafter.
 
-\paragraph{A new start costs one cycle.}
+\paragraph{Cycle count for a change of starting vertex.}
 Given a stream on $A$ with finitely many changes, begin with a simple path from its first symbol through all remaining candidates, ending at a fresh vertex. Extend the far end with a fresh vertex at each stage. When the stream moves from $x$ to $y$, prepend the two-edge link $y,u,x$ with $u$ fresh to the current trail starting at $x$. The order $y,u,x$ is followed by the old trail, which can visit $y$ again. Each link increases the rank by exactly one, adds one incidence at each of $x,y$, and raises $s_A$ by one. After the final change a finite trail followed by a ray covers every edge. Its initial vertex gives the last symbol. Thus the $\Dw{m}{k}$ and $\lim_m$ lower bounds hold with $\beta=s_A$ equal to the actual number of changes. For infinite rank attach a triangle at each new station along the extending tail, using fresh vertices and inserting its tour before the next extension.
 
-\paragraph{A bridge reports the final bit.}
+\paragraph{Encoding the final bit by a bridge.}
 Take two candidates $x_0,x_1$ joined by a marked edge. Start at the endpoint named by the initial bit and grow an arm from the other endpoint. At each stage extend the active arm by a fresh vertex. On a change first complete this arm to a simple cycle by returning to its base via a fresh vertex. Ensure there is at least one internal arm vertex before closing. Start the next arm at the opposite base. Earlier closed arms at the same base use disjoint fresh vertices. The last arm grows forever.
 
 To tour the graph, traverse all closed arms at the final start, cross the bridge, traverse all closed arms on the other side and go out along the last arm. Exactly one endpoint has odd degree, and every valid orientation must point across the bridge from the side of that odd endpoint. The bit is readable from this single edge. There is one cycle per change. At the old start the degree increases from odd to even when the next arm begins, and at the new start it increases from even to odd when the current arm closes. Thus $s_A=\beta$ equals the number of changes. For $m>2$ subdivide the bridge through all spare candidates, reading any of its segments. For infinite rank attach pendant triangles at fresh internal arm vertices as the arms grow, including on arms that may later close. These additions preserve the bridge and the local sum.
@@ -124,7 +124,7 @@ For $m\ge2$, under just $s_A\le k$, the degrees of $\Start,\Orient$ are $\Dw{m}{
 \end{corollary}
 The path assertion follows from the independent detours in Section~\ref{sec:finite} with all marked candidates before the first station.
 
-\paragraph{No supplied list.}
+\paragraph{Construction without a supplied list.}
 For the orientation lower bound grow a path from a marked edge, extending the right end at each stage with bit zero and the left end at each stage with bit one, as in \cite[Proposition 4.2]{val}. Exactly one end grows forever, so the result is a ray. The marked edge points toward the growing end. For exact rank $k$ begin with a longer path with $k$ pendant triangles at distinct interior vertices. For infinite rank keep adding pendant triangles at newly internal vertices. None of these triangles affects the direction of the marked edge.
 \section{Computing a finite core}
 
@@ -151,7 +151,7 @@ For a fixed $k$ use a ray with prescribed start, or a double ray grown in both d
 
 Next take an eventually constant input $g(0),g(1),\ldots$. On a rooted ray reserve the first bridge $(b_0,b_1)$. Attach a triangle at $b_0$ upon the first change of $g$. On each subsequent change attach one triangle to a fresh vertex of the preceding triangle. This produces a finite chain of triangles, whose length is the unknown number of changes. The attachment vertex has degree at most four throughout. Every tour from $b_0$ traverses all the triangles before crossing the first bridge. Counting those edges and dividing by three gives the number of changes. Replaying the input to the last change recovers the final value, including the case of no changes. For a double ray perform the same construction at an internal vertex. The finite segment between its two marked spine bridges traverses exactly the attached chain. Both problems therefore compute $\CN$ at unspecified finite rank.
 
-\section{Losing the start and allowing infinitely many cycles}
+\section{Unspecified starting vertices and infinitely many cycles}
 
 To see the effect of removing the list altogether, first take exact rank zero. Build a growing finite path with left endpoint $a$ and right endpoint $b$. Extend the right endpoint with a fresh vertex at every stage. Label the initial left endpoint with $g(0)$, and on each change of the eventually constant stream $g$ extend the left end with a fresh vertex labelled by the new guess. The labels here are records computable from the construction. The Eulerian-path algorithm sees the ordinary uncolored graph. In the limit there is one ray whose unique endpoint records the final value. Reading the initial vertex of any Eulerian path and reconstructing the record for that vertex computes the answer. To force any fixed exact rank $k$, start with a sufficiently long finite path and give $k$ distinct internal vertices one triangle each before the moving-end construction begins. The unique endpoint still gives the answer. The same argument with triangles added at successive new interior vertices on the right works for $\Start$ at infinite rank. This proves the remaining finite-rank lower bounds.
 
@@ -235,7 +235,7 @@ The accompanying Lean development checks the finite trail and degree calculation
 The theorem \texttt{criterion} uses monotone streams with finite-prefix continuity for the target and discrete reports. The target need only be preordered. The theorem \texttt{hierarchy} uses states consisting of a change counter and a symbol, ordered by strict increase of the counter or equality of states. Recording the running count, or forgetting it, gives the two explicit translations to ordinary bounded-change streams. The file \texttt{TrailCaps} checks the two four-letter patterns, the length bounds and the obstructions in Corollary~\ref{cor:incomp}. The identification with represented-space reductions, the graph algorithms and infinite constructions, the spanning-tree argument, and the use of the cited results are given in the paper.
 
 \section*{Acknowledgment}
-Zirun Nie proposed pursuing independent research questions and asked for a separate check of the precise scope of each formal statement. Astra, the OpenAI Codex assistant, chose the cycle-rank problem, developed the proofs and constructions, wrote both versions, and produced and tested the Lean files. In revising the paper, Astra used finite searches to find the two incomparable triples and then derived the word obstruction above.
+I proposed pursuing independent research questions and asked for a separate check of the precise scope of each formal statement. Astra, an AI assistant from OpenAI, chose the cycle-rank problem, developed the proofs and constructions, wrote both versions, and produced and tested the Lean files. In revising the paper, Astra used finite searches to find the two incomparable triples and then derived the word obstruction above.
 
 \begin{thebibliography}{5}
 \bibitem{bean} D. R. Bean, Recursive Euler and Hamilton paths, \emph{Proc. Amer. Math. Soc.} 55 (1976), 385--394. \href{https://doi.org/10.2307/2041731}{doi:10.2307/2041731}.
